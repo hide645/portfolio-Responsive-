@@ -1,0 +1,114 @@
+/*------------------------
+基本設定(モバイルファースト)
+-------------------------*/
+:root {
+    --space-s: 1rem;
+    --space-m: 1.5rem;
+    --space-l: 2rem;
+}
+
+body {
+    margin: 0;
+    font-family: sans-serif;
+    line-height: 1.6;
+}
+
+/*------------------------
+ヘッダー(縦　⇒　横)
+-------------------------*/
+.header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    padding: var(--space-m);
+    background: #333;
+    color: white;
+}
+
+.Logo {
+    font-size: 1,5rem;
+    font-weight: bold;
+}
+
+.nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+}
+
+.nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+}
+
+/* タブレット以上で横並び　*/
+@media (min-width: 768px) {
+    .header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .nav ul {
+        flex-direction: row;
+    }
+}
+
+/*------------------------
+　　ヒーローセクション
+-------------------------*/
+.hero {
+    padding: var(--space-m);
+    text-align: center;
+}
+
+.hero img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin-top: var(--space-m);
+}
+
+/*------------------------
+Gridレイアウト（１⇒２⇒３列）
+-------------------------*/
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-m);
+    padding: var(--space-m);
+}
+
+/* 2列 */
+@media (min-width: 600px) {
+    .grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }   
+}
+
+/* 3列 */
+@media (min-width: 900px) {
+    .grid {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+        padding: var(--space-l);
+    }   
+}
+
+.card {
+    background: #eee;
+    padding: var(--space-m);
+    border-radius: 8px;
+    text-align: center;
+}
+
+/*------------------------
+  フッター
+-------------------------*/
+.footer {
+    text-align: center;
+    padding: var(--space-m);
+    background: #f5f5f5;
+}
